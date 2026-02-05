@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão da Dinastia - Gerenciar Cargos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0d1b2a 0%, #1b263b 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+        
+        /* HEADER */
+        .header {
+            background: linear-gradient(135deg, #1a237e 0%, #4a148c 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #bb86fc;
+            font-size: 16px;
+        }
+        
+        /* BOTÕES SUPERIORES */
+        .top-buttons {
+            padding: 20px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #6200ee 0%, #3700b3 100%);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            color: white;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #28a745 0%, #218838 100%);
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        /* CONTEÚDO */
+        .content {
+            padding: 30px;
+        }
+        
+        /* LISTA DE USUÁRIOS */
+        .users-list {
+            margin-top: 20px;
+        }
+        
+        .user-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        
+        .user-card:hover {
+            border-color: #6200ee;
+            box-shadow: 0 5px 15px rgba(98, 0, 238, 0.1);
+        }
+        
+        .user-info {
+            flex: 1;
+        }
+        
+        .user-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .user-details {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .user-passport {
+            background: #f0f0f0;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+        
+        /* BADGES */
+        .badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .badge-admin {
+            background: linear-gradient(135deg, #ffd700 0%, #ffc107 100%);
+            color: #856404;
+        }
+        
+        .badge-member {
+            background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+            color: white;
+        }
+        
+        /* MENSAGENS */
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 500;
+            display: none;
+        }
+        
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        
+        /* INFO BOX */
+        .info-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 4px solid #2196f3;
+        }
+        
+        .info-box h3 {
+            color: #1565c0;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-box p {
+            color: #0d47a1;
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+        
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .modal h2 {
+            margin-bottom: 20px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+        
+        .form-group select, .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+        
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            .user-card {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .user-actions {
+                width: 100%;
+                display: flex;
+                gap: 10px;
+            }
+            
+            .btn {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1><i class="fas fa-crown"></i> GESTÃO DA DINASTIA</h1>
+            <div class="subtitle">Sistema de Gerenciamento de Cargos</div>
+        </div>
+        
+        <!-- BOTÕES SUPERIORES -->
+        <div class="top-buttons">
+            <button class="btn btn-secondary" onclick="window.location.href='admin.html'">
+                <i class="fas fa-arrow-left"></i> Voltar para Admin
+            </button>
+            <button class="btn btn-primary" onclick="refreshUsers()">
+                <i class="fas fa-sync-alt"></i> Atualizar Lista
+            </button>
+        </div>
+        
+        <!-- MENSAGENS -->
+        <div id="message" class="message"></div>
+        
+        <!-- CONTEÚDO -->
+        <div class="content">
+            <div class="info-box">
+                <h3><i class="fas fa-info-circle"></i> Instruções</h3>
+                <p><strong>1.</strong> Selecione um membro para promover a Administrador</p>
+                <p><strong>2.</strong> Administradores têm acesso total ao sistema</p>
+                <p><strong>3.</strong> Cuidado ao dar permissões administrativas</p>
+                <p><strong>4.</strong> Não é possível remover todos os administradores</p>
+            </div>
+            
+            <!-- LISTA DE USUÁRIOS -->
+            <div class="users-list" id="usersList">
+                <div style="text-align: center; padding: 40px; color: #666;">
+                    <i class="fas fa-spinner fa-spin fa-2x"></i>
+                    <p style="margin-top: 15px;">Carregando usuários...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- MODAL DE PROMOÇÃO -->
+    <div id="promoteModal" class="modal">
+        <div class="modal-content">
+            <h2><i class="fas fa-user-plus"></i> Promover para Administrador</h2>
+            <div class="form-group">
+                <label for="userName">Usuário selecionado:</label>
+                <input type="text" id="userName" readonly style="background: #f5f5f5;">
+            </div>
+            <div class="form-group">
+                <label for="newCargo">Novo Cargo:</label>
+                <select id="newCargo">
+                    <option value="Administrador">Administrador</option>
+                    <option value="Co-Administrador">Co-Administrador</option>
+                    <option value="Moderador">Moderador</option>
+                    <option value="Gerente">Gerente</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="adminPassword">Sua senha de admin (confirmação):</label>
+                <input type="password" id="adminPassword" placeholder="Digite sua senha">
+            </div>
+            <div class="modal-buttons">
+                <button class="btn btn-success" onclick="confirmPromotion()" style="flex: 1;">
+                    <i class="fas fa-check"></i> Confirmar Promoção
+                </button>
+                <button class="btn btn-secondary" onclick="closeModal()" style="flex: 1;">
+                    <i class="fas fa-times"></i> Cancelar
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- MODAL DE REMOÇÃO -->
+    <div id="demoteModal" class="modal">
+        <div class="modal-content">
+            <h2><i class="fas fa-user-minus"></i> Remover Administrador</h2>
+            <div class="form-group">
+                <label>Usuário selecionado:</label>
+                <input type="text" id="demoteUserName" readonly style="background: #f5f5f5;">
+            </div>
+            <div class="form-group">
+                <label>Novo Cargo:</label>
+                <input type="text" value="Membro" readonly style="background: #f5f5f5;">
+            </div>
+            <div class="form-group">
+                <label for="demoteAdminPassword">Sua senha de admin (confirmação):</label>
+                <input type="password" id="demoteAdminPassword" placeholder="Digite sua senha">
+            </div>
+            <div class="modal-buttons">
+                <button class="btn btn-danger" onclick="confirmDemotion()" style="flex: 1;">
+                    <i class="fas fa-user-minus"></i> Remover Admin
+                </button>
+                <button class="btn btn-secondary" onclick="closeModal()" style="flex: 1;">
+                    <i class="fas fa-times"></i> Cancelar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // SISTEMA DE GERENCIAMENTO DE CARGOS
+        // ============================================
+        
+        let selectedUserId = null;
+        
+        // CARREGAR USUÁRIOS
+        function loadUsers() {
+            console.log('Carregando usuários para gerenciamento de cargos...');
+            
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const currentUser = JSON.parse(sessionStorage.getItem('currentUser') || '{}');
+            const container = document.getElementById('usersList');
+            
+            if (users.length === 0) {
+                container.innerHTML = '<div class="message info">Nenhum usuário cadastrado.</div>';
+                return;
+            }
+            
+            let html = '';
+            
+            // Ordenar: admins primeiro, depois membros
+            users.sort((a, b) => {
+                if (a.tipo === 'admin' && b.tipo !== 'admin') return -1;
+                if (a.tipo !== 'admin' && b.tipo === 'admin') return 1;
+                return a.nome.localeCompare(b.nome);
+            });
+            
+            users.forEach(user => {
+                const isAdmin = user.tipo === 'admin';
+                const isCurrentUser = currentUser.id === user.id;
+                const cargo = user.cargo || (isAdmin ? 'Administrador' : 'Membro');
+                
+                html += `
+                    <div class="user-card">
+                        <div class="user-info">
+                            <div class="user-name">${user.nome}</div>
+                            <div class="user-details">
+                                <span class="user-passport">#${user.usuario}</span>
+                                • 
+                                <span class="badge ${isAdmin ? 'badge-admin' : 'badge-member'}">
+                                    ${cargo}
+                                </span>
+                                ${isCurrentUser ? ' • <em>(Você)</em>' : ''}
+                            </div>
+                        </div>
+                        <div class="user-actions">
+                            ${!isAdmin ? `
+                                <button class="btn btn-success" onclick="promoteUser(${user.id}, '${user.nome}')">
+                                    <i class="fas fa-user-plus"></i> Tornar Admin
+                                </button>
+                            ` : ''}
+                            
+                            ${isAdmin && !isCurrentUser ? `
+                                <button class="btn btn-danger" onclick="demoteUser(${user.id}, '${user.nome}')">
+                                    <i class="fas fa-user-minus"></i> Remover Admin
+                                </button>
+                            ` : ''}
+                            
+                            ${isCurrentUser ? `
+                                <button class="btn btn-secondary" disabled style="opacity: 0.6;">
+                                    <i class="fas fa-user"></i> Seu Usuário
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        // PROMOVER USUÁRIO
+        function promoteUser(userId, userName) {
+            selectedUserId = userId;
+            document.getElementById('userName').value = userName;
+            document.getElementById('promoteModal').style.display = 'flex';
+            document.getElementById('adminPassword').value = '';
+        }
+        
+        // REMOVER ADMIN
+        function demoteUser(userId, userName) {
+            selectedUserId = userId;
+            document.getElementById('demoteUserName').value = userName;
+            document.getElementById('demoteModal').style.display = 'flex';
+            document.getElementById('demoteAdminPassword').value = '';
+        }
+        
+        // CONFIRMAR PROMOÇÃO
+        function confirmPromotion() {
+            const password = document.getElementById('adminPassword').value;
+            const newCargo = document.getElementById('newCargo').value;
+            
+            if (!password) {
+                showMessage('Digite sua senha de administrador!', 'error');
+                return;
+            }
+            
+            // Verificar senha do admin atual
+            const currentUser = JSON.parse(sessionStorage.getItem('currentUser') || '{}');
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const admin = users.find(u => u.id === currentUser.id);
+            
+            if (!admin || admin.senha !== password) {
+                showMessage('Senha de administrador incorreta!', 'error');
+                return;
+            }
+            
+            // Promover usuário
+            const userIndex = users.findIndex(u => u.id === selectedUserId);
+            if (userIndex !== -1) {
+                users[userIndex].tipo = 'admin';
+                users[userIndex].cargo = newCargo;
+                
+                localStorage.setItem('users', JSON.stringify(users));
+                
+                showMessage(`Usuário promovido a ${newCargo} com sucesso!`, 'success');
+                closeModal();
+                loadUsers();
+            }
+        }
+        
+        // CONFIRMAR REMOÇÃO DE ADMIN
+        function confirmDemotion() {
+            const password = document.getElementById('demoteAdminPassword').value;
+            
+            if (!password) {
+                showMessage('Digite sua senha de administrador!', 'error');
+                return;
+            }
+            
+            // Verificar senha do admin atual
+            const currentUser = JSON.parse(sessionStorage.getItem('currentUser') || '{}');
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const admin = users.find(u => u.id === currentUser.id);
+            
+            if (!admin || admin.senha !== password) {
+                showMessage('Senha de administrador incorreta!', 'error');
+                return;
+            }
+            
+            // Contar quantos admins restariam
+            const adminCount = users.filter(u => u.tipo === 'admin').length;
+            if (adminCount <= 1) {
+                showMessage('Não é possível remover o único administrador!', 'error');
+                return;
+            }
+            
+            // Remover admin
+            const userIndex = users.findIndex(u => u.id === selectedUserId);
+            if (userIndex !== -1) {
+                users[userIndex].tipo = 'membro';
+                users[userIndex].cargo = 'Membro';
+                
+                localStorage.setItem('users', JSON.stringify(users));
+                
+                showMessage('Usuário removido dos administradores!', 'success');
+                closeModal();
+                loadUsers();
+            }
+        }
+        
+        // FECHAR MODAL
+        function closeModal() {
+            document.getElementById('promoteModal').style.display = 'none';
+            document.getElementById('demoteModal').style.display = 'none';
+            selectedUserId = null;
+        }
+        
+        // MOSTRAR MENSAGEM
+        function showMessage(text, type) {
+            const msg = document.getElementById('message');
+            msg.textContent = text;
+            msg.className = `message ${type}`;
+            msg.style.display = 'block';
+            
+            if (type === 'success') {
+                setTimeout(() => msg.style.display = 'none', 3000);
+            }
+        }
+        
+        // ATUALIZAR LISTA
+        function refreshUsers() {
+            loadUsers();
+            showMessage('Lista atualizada!', 'success');
+        }
+        
+        // VERIFICAR SESSÃO
+        function checkSession() {
+            const user = JSON.parse(sessionStorage.getItem('currentUser') || '{}');
+            if (!user || user.tipo !== 'admin') {
+                showMessage('Acesso negado! Redirecionando...', 'error');
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 2000);
+            }
+        }
+        
+        // INICIALIZAR
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Sistema de cargos carregado!');
+            checkSession();
+            loadUsers();
+            
+            // Fechar modal ao clicar fora
+            window.onclick = function(event) {
+                const modals = document.querySelectorAll('.modal');
+                modals.forEach(modal => {
+                    if (event.target === modal) {
+                        modal.style.display = 'none';
+                    }
+                });
+            };
+        });
+    </script>
+</body>
+</html>

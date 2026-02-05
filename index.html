@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão da Dinastia - Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a237e 0%, #4a148c 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+        }
+
+        .header .subtitle {
+            color: #bb86fc;
+            font-size: 1.1rem;
+        }
+
+        .login-box {
+            background: white;
+            border-radius: 15px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            color: #6200ee;
+            border-bottom: 3px solid #6200ee;
+        }
+
+        .form-container {
+            display: none;
+        }
+
+        .form-container.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #6200ee;
+            outline: none;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #6200ee 0%, #3700b3 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(98, 0, 238, 0.4);
+        }
+
+        .admin-login {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid #eee;
+        }
+
+        .admin-login a {
+            color: #6200ee;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .admin-login a:hover {
+            text-decoration: underline;
+        }
+
+        .message {
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        .info-box {
+            background: #f3e5f5;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid #6200ee;
+        }
+
+        .info-box p {
+            color: #4a148c;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .info-box i {
+            color: #6200ee;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>GESTÃO DA DINASTIA</h1>
+            <div class="subtitle">Sistema de Controle de Estoque</div>
+        </div>
+
+        <div class="login-box">
+            <div class="tabs">
+                <button class="tab active" onclick="showForm('login')">LOGIN</button>
+                <button class="tab" onclick="showForm('register')">REGISTRO</button>
+            </div>
+
+            <!-- Mensagens -->
+            <div id="message" class="message"></div>
+
+            <!-- Formulário de Login -->
+            <div id="login-form" class="form-container active">
+                <div class="input-group">
+                    <label for="login-user"><i class="fas fa-passport"></i> Passaporte (Usuário)</label>
+                    <input type="text" id="login-user" placeholder="Ex: 1234567">
+                </div>
+                <div class="input-group">
+                    <label for="login-password"><i class="fas fa-lock"></i> Senha</label>
+                    <input type="password" id="login-password" placeholder="Sua senha">
+                </div>
+                <button class="btn" onclick="login()">
+                    <i class="fas fa-sign-in-alt"></i> ENTRAR NO SISTEMA
+                </button>
+
+                <div class="admin-login">
+                    <p><a href="#" onclick="showAdminLogin()">Acesso Administrativo</a></p>
+                </div>
+
+                <div class="info-box">
+                    <p><i class="fas fa-info-circle"></i> Use seu passaporte do jogo como usuário</p>
+                    <p><i class="fas fa-info-circle"></i> Na primeira vez, registre-se antes de fazer login</p>
+                </div>
+            </div>
+
+            <!-- Formulário de Registro -->
+            <div id="register-form" class="form-container">
+                <div class="input-group">
+                    <label for="register-name"><i class="fas fa-user"></i> Nome Completo</label>
+                    <input type="text" id="register-name" placeholder="Ex: João Silva">
+                </div>
+                <div class="input-group">
+                    <label for="register-user"><i class="fas fa-passport"></i> Passaporte (Usuário)</label>
+                    <input type="text" id="register-user" placeholder="Ex: 1234567">
+                </div>
+                <div class="input-group">
+                    <label for="register-password"><i class="fas fa-lock"></i> Senha</label>
+                    <input type="password" id="register-password" placeholder="Crie uma senha">
+                </div>
+                <div class="input-group">
+                    <label for="confirm-password"><i class="fas fa-lock"></i> Confirmar Senha</label>
+                    <input type="password" id="confirm-password" placeholder="Repita a senha">
+                </div>
+                <button class="btn" onclick="register()">
+                    <i class="fas fa-user-plus"></i> CRIAR MINHA CONTA
+                </button>
+
+                <div class="info-box">
+                    <p><i class="fas fa-shield-alt"></i> Seus dados são armazenados localmente</p>
+                    <p><i class="fas fa-history"></i> Todas suas ações serão registradas no histórico</p>
+                </div>
+            </div>
+
+            <!-- Formulário Admin (escondido) -->
+            <div id="admin-form" class="form-container">
+                <div class="input-group">
+                    <label for="admin-user"><i class="fas fa-crown"></i> Usuário Admin</label>
+                    <input type="text" id="admin-user" value="está procurando oq?">
+                </div>
+                <div class="input-group">
+                    <label for="admin-password"><i class="fas fa-key"></i> Senha Admin</label>
+                    <input type="password" id="admin-password" placeholder="vai trabalhar">
+                </div>
+                <button class="btn" onclick="adminLogin()">
+                    <i class="fas fa-crown"></i> ACESSAR PAINEL ADMIN
+                </button>
+                <button class="btn" style="background: #666; margin-top: 10px;" onclick="showForm('login')">
+                    <i class="fas fa-arrow-left"></i> VOLTAR PARA LOGIN NORMAL
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dados iniciais salvos no navegador
+        function initializeData() {
+            if (!localStorage.getItem('gestaoDinastia_initialized')) {
+                // Usuário admin padrão
+                const adminUser = {
+                    nome: "Administrador",
+                    usuario: "mccall2013",
+                    senha: "mccall2013",
+                    tipo: "admin",
+                    dataRegistro: new Date().toISOString()
+                };
+
+                // Itens iniciais
+                const initialItems = [
+                    {
+                        id: 1,
+                        nome: "Doce",
+                        categoria: "Alimentos",
+                        quantidade: 50,
+                        unidade: "un",
+                        foto: null
+                    },
+                    {
+                        id: 2,
+                        nome: "Frutas",
+                        categoria: "Alimentos",
+                        quantidade: 30,
+                        unidade: "kg",
+                        foto: null
+                    },
+                    {
+                        id: 3,
+                        nome: "Arroz",
+                        categoria: "Alimentos",
+                        quantidade: 15,
+                        unidade: "kg",
+                        foto: null
+                    }
+                ];
+
+                localStorage.setItem('users', JSON.stringify([adminUser]));
+                localStorage.setItem('items', JSON.stringify(initialItems));
+                localStorage.setItem('movements', JSON.stringify([]));
+                localStorage.setItem('gestaoDinastia_initialized', 'true');
+            }
+        }
+
+        // Mostrar formulário específico
+        function showForm(formType) {
+            // Resetar tabs
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.form-container').forEach(form => form.classList.remove('active'));
+            
+            // Ativar tab correspondente
+            if (formType === 'login') {
+                document.querySelector('.tab:nth-child(1)').classList.add('active');
+                document.getElementById('login-form').classList.add('active');
+            } else if (formType === 'register') {
+                document.querySelector('.tab:nth-child(2)').classList.add('active');
+                document.getElementById('register-form').classList.add('active');
+            } else if (formType === 'admin') {
+                document.getElementById('admin-form').classList.add('active');
+            }
+            
+            // Limpar mensagens
+            document.getElementById('message').className = 'message';
+            document.getElementById('message').textContent = '';
+        }
+
+        // Mostrar login admin
+        function showAdminLogin() {
+            showForm('admin');
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+        }
+
+        // Mostrar mensagem
+        function showMessage(text, type) {
+            const messageDiv = document.getElementById('message');
+            messageDiv.textContent = text;
+            messageDiv.className = `message ${type}`;
+            messageDiv.style.display = 'block';
+            
+            if (type === 'success') {
+                setTimeout(() => {
+                    messageDiv.style.display = 'none';
+                }, 3000);
+            }
+        }
+
+        // Registrar novo usuário
+        function register() {
+            const name = document.getElementById('register-name').value.trim();
+            const user = document.getElementById('register-user').value.trim();
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+
+            // Validações
+            if (!name || !user || !password) {
+                showMessage('Preencha todos os campos!', 'error');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showMessage('As senhas não coincidem!', 'error');
+                return;
+            }
+
+            if (user.length < 4) {
+                showMessage('Passaporte deve ter pelo menos 4 caracteres!', 'error');
+                return;
+            }
+
+            // Verificar se usuário já existe
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            if (users.find(u => u.usuario === user)) {
+                showMessage('Este passaporte já está registrado!', 'error');
+                return;
+            }
+
+            // Criar novo usuário
+            const newUser = {
+                nome: name,
+                usuario: user,
+                senha: password,
+                tipo: "membro",
+                dataRegistro: new Date().toISOString()
+            };
+
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+
+            showMessage('Conta criada com sucesso! Agora faça login.', 'success');
+            
+            // Limpar formulário
+            document.getElementById('register-name').value = '';
+            document.getElementById('register-user').value = '';
+            document.getElementById('register-password').value = '';
+            document.getElementById('confirm-password').value = '';
+            
+            // Voltar para login
+            setTimeout(() => showForm('login'), 1500);
+        }
+
+        // Login normal
+        function login() {
+            const user = document.getElementById('login-user').value.trim();
+            const password = document.getElementById('login-password').value;
+
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const foundUser = users.find(u => u.usuario === user && u.senha === password);
+
+            if (foundUser) {
+                // Salvar sessão
+                sessionStorage.setItem('currentUser', JSON.stringify(foundUser));
+                
+                // Redirecionar para painel do membro
+                window.location.href = 'membro.html';
+            } else {
+                showMessage('Usuário ou senha incorretos!', 'error');
+            }
+        }
+
+        // Login admin
+        function adminLogin() {
+            const user = document.getElementById('admin-user').value.trim();
+            const password = document.getElementById('admin-password').value;
+
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const foundUser = users.find(u => u.usuario === user && u.senha === password && u.tipo === 'admin');
+
+            if (foundUser) {
+                // Salvar sessão
+                sessionStorage.setItem('currentUser', JSON.stringify(foundUser));
+                
+                // Redirecionar para painel admin
+                window.location.href = 'admin.html';
+            } else {
+                showMessage('Credenciais administrativas incorretas!', 'error');
+            }
+        }
+
+        // Inicializar quando a página carregar
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeData();
+        });
+    </script>
+</body>
+</html>

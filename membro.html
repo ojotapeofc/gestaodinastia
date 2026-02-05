@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão da Dinastia - Painel Membro</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="panel-container">
+        <!-- NAVBAR -->
+        <div class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-users"></i>
+                <h2>GESTÃO DA DINASTIA</h2>
+            </div>
+            <div class="user-info">
+                <span id="memberName">Membro</span>
+                <span id="memberPassport">#0000</span>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Sair
+                </button>
+            </div>
+        </div>
+
+        <div style="display: flex; min-height: calc(100vh - 80px);">
+            <!-- MENU LATERAL -->
+            <div class="sidebar">
+                <div class="menu-item active" onclick="showSection('dashboard-membro')">
+                    <i class="fas fa-home"></i>
+                    <span>Início</span>
+                </div>
+                <div class="menu-item" onclick="showSection('deposito')">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Fazer Depósito</span>
+                </div>
+                <div class="menu-item" onclick="showSection('retirada')">
+                    <i class="fas fa-minus-circle"></i>
+                    <span>Fazer Retirada</span>
+                </div>
+                <div class="menu-item" onclick="showSection('meu-historico')">
+                    <i class="fas fa-history"></i>
+                    <span>Meu Histórico</span>
+                </div>
+                <div class="menu-item" onclick="showSection('estoque-geral')">
+                    <i class="fas fa-boxes"></i>
+                    <span>Estoque Geral</span>
+                </div>
+            </div>
+
+            <!-- CONTEÚDO PRINCIPAL -->
+            <div class="main-content">
+                <!-- DASHBOARD MEMBRO -->
+                <div id="dashboard-membro" class="content-section active">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <i class="fas fa-user-circle"></i> Bem-vindo, <span id="welcomeName">Membro</span>!
+                            </div>
+                        </div>
+                        <div style="padding: 20px;">
+                            <div class="info-box" style="margin-bottom: 25px;">
+                                <h3 style="color: #6200ee; margin-bottom: 15px;">
+                                    <i class="fas fa-info-circle"></i> Instruções de Uso
+                                </h3>
+                                <p><strong>1. Depósito:</strong> Registre os itens que você está adicionando ao estoque</p>
+                                <p><strong>2. Retirada:</strong> Registre os itens que você está retirando do estoque</p>
+                                <p><strong>3. Histórico:</strong> Veja todas as suas movimentações</p>
+                                <p><strong>4. Estoque:</strong> Consulte os itens disponíveis</p>
+                            </div>
+
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 30px;">
+                                <div style="background: linear-gradient(135deg, #00c853 0%, #009624 100%); color: white; padding: 20px; border-radius: 10px; text-align: center;">
+                                    <i class="fas fa-plus-circle" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                                    <h4>Depósitos</h4>
+                                    <p id="myDepositsCount">0</p>
+                                </div>
+                                <div style="background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%); color: white; padding: 20px; border-radius: 10px; text-align: center;">
+                                    <i class="fas fa-minus-circle" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                                    <h4>Retiradas</h4>
+                                    <p id="myWithdrawalsCount">0</p>
+                                </div>
+                                <div style="background: linear-gradient(135deg, #6200ee 0%, #3700b3 100%); color: white; padding: 20px; border-radius: 10px; text-align: center;">
+                                    <i class="fas fa-boxes" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                                    <h4>Itens Disponíveis</h4>
+                                    <p id="totalItemsCount">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DEPÓSITO -->
+                <div id="deposito" class="content-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <i class="fas fa-plus-circle"></i> Registrar Depósito
+                            </div>
+                        </div>
+                        <div style="padding: 20px;">
+                            <div class="info-box" style="margin-bottom: 25px;">
+                                <p><i class="fas fa-info-circle"></i> Selecione o item que deseja depositar e informe a quantidade.</p>
+                                <p><i class="fas fa-info-circle"></i> Seu nome (#passaporte) será registrado automaticamente no histórico.</p>
+                            </div>
+                            <div id="depositContainer">
+                                Carregando itens para depósito...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RETIRADA -->
+                <div id="retirada" class="content-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <i class="fas fa-minus-circle"></i> Registrar Retirada
+                            </div>
+                        </div>
+                        <div style="padding: 20px;">
+                            <div class="info-box" style="margin-bottom: 25px;">
+                                <p><i class="fas fa-info-circle"></i> Selecione o item que deseja retirar e informe a quantidade.</p>
+                                <p><i class="fas fa-info-circle"></i> A retirada só será permitida se houver estoque suficiente.</p>
+                            </div>
+                            <div id="withdrawalContainer">
+                                Carregando itens para retirada...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MEU HISTÓRICO -->
+                <div id="meu-historico" class="content-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <i class="fas fa-history"></i> Meu Histórico de Movimentações
+                            </div>
+                        </div>
+                        <div style="padding: 20px;">
+                            <div id="memberHistoryContainer">
+                                Carregando seu histórico...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ESTOQUE GERAL -->
+                <div id="estoque-geral" class="content-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <i class="fas fa-boxes"></i> Estoque Geral
+                            </div>
+                        </div>
+                        <div style="padding: 20px;">
+                            <div id="generalStockContainer">
+                                Carregando estoque...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Funções específicas do membro
+        function loadGeneralStock() {
+            const items = JSON.parse(localStorage.getItem('items') || '[]');
+            const container = document.getElementById('generalStockContainer');
+            
+            if (!container) return;
+            
+            if (items.length === 0) {
+                container.innerHTML = '<div class="message info">Nenhum item no estoque.</div>';
+                return;
+            }
+            
+            let html = '<div class="items-grid">';
+            
+            items.forEach(item => {
+                const stockClass = item.quantidade > 20 ? 'badge-success' : 
+                                  item.quantidade > 5 ? 'badge-warning' : 'badge-danger';
+                
+                html += `
+                    <div class="item-card">
+                        <div class="item-image">
+                            ${item.foto ? 
+                                `<img src="${item.foto}" alt="${item.nome}" style="width:100%;height:100%;border-radius:10px;object-fit:cover;">` : 
+                                `<i class="fas fa-box"></i>`
+                            }
+                        </div>
+                        <div class="item-name">${item.nome}</div>
+                        <div class="item-category">${item.categoria}</div>
+                        <div class="item-quantity" style="color: ${item.quantidade > 20 ? '#00c853' : item.quantidade > 5 ? '#ff9800' : '#f44336'}">
+                            ${item.quantidade} ${item.unidade}
+                        </div>
+                        <span class="badge ${stockClass}" style="margin-top: 10px;">
+                            ${item.quantidade > 20 ? 'Bom Estoque' : item.quantidade > 5 ? 'Estoque Médio' : 'Estoque Baixo'}
+                        </span>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        function updateMemberStats() {
+            const user = getCurrentUser();
+            const movements = JSON.parse(localStorage.getItem('movements') || '[]');
+            const items = JSON.parse(localStorage.getItem('items') || '[]');
+            
+            if (user && document.getElementById('welcomeName')) {
+                document.getElementById('welcomeName').textContent = user.nome;
+            }
+            
+            // Contar movimentações do usuário
+            const userMovements = movements.filter(m => m.usuarioId === user.id);
+            const deposits = userMovements.filter(m => m.tipo === 'deposito').length;
+            const withdrawals = userMovements.filter(m => m.tipo === 'retirada').length;
+            
+            if (document.getElementById('myDepositsCount')) {
+                document.getElementById('myDepositsCount').textContent = deposits;
+            }
+            if (document.getElementById('myWithdrawalsCount')) {
+                document.getElementById('myWithdrawalsCount').textContent = withdrawals;
+            }
+            if (document.getElementById('totalItemsCount')) {
+                document.getElementById('totalItemsCount').textContent = items.length;
+            }
+        }
+
+        // Inicializar quando a página carregar
+        document.addEventListener('DOMContentLoaded', function() {
+            loadMemberDashboard();
+            loadGeneralStock();
+            updateMemberStats();
+            
+            // Atualizar estatísticas a cada 30 segundos
+            setInterval(updateMemberStats, 30000);
+        });
+    </script>
+</body>
+</html>
